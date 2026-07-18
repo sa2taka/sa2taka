@@ -1,18 +1,19 @@
 import { profile } from '../data/profile'
+import styles from './TopBar.module.css'
 import { GitHubIcon, XIcon } from './Icons'
 
 export function TopBar() {
   return (
-    <header className="topbar">
-      <a className="topbar__brand" href="#top">
-        <span className="topbar__sigil">&gt;_</span> sa2taka.com
+    <header className={styles.topbar}>
+      <a className={styles.brand} href="#top">
+        <span className={styles.sigil}>&gt;_</span> sa2taka.com
       </a>
-      <nav className="topbar__nav" aria-label="外部リンク">
-        <a className="topbar__link" href="#works">
+      <nav className={styles.nav} aria-label="外部リンク">
+        <a className={styles.link} href="#works">
           works
         </a>
         <a
-          className="topbar__icon"
+          className={styles.icon}
           href={profile.x}
           target="_blank"
           rel="me noopener noreferrer"
@@ -21,7 +22,7 @@ export function TopBar() {
           <XIcon />
         </a>
         <a
-          className="topbar__icon"
+          className={styles.icon}
           href={profile.github}
           target="_blank"
           rel="me noopener noreferrer"

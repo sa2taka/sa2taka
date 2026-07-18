@@ -1,28 +1,32 @@
 import { profile } from '../data/profile'
+import term from '../styles/terminal.module.css'
+import styles from './Footer.module.css'
 import { GitHubIcon, XIcon } from './Icons'
 
-export function Footer() {
+export function Footer({ active }: { active: boolean }) {
   const year = new Date().getFullYear()
+  const promptClass = [styles.prompt, term.command, active && term.active].filter(Boolean).join(' ')
 
   return (
-    <footer className="footer">
-      <p className="footer__prompt">
-        <span className="prompt-user">t0p_l1ght@sa2taka</span>
-        <span className="prompt-path">~</span>
-        <span className="prompt-sigil">%</span>
-        <span className="footer__cmd">cat contact.txt</span>
+    <footer className={styles.footer} id="contact">
+      <p className={promptClass}>
+        <span className={term.promptUser}>t0p_l1ght@sa2taka</span>
+        <span className={term.promptPath}>~</span>
+        <span className={term.promptSigil}>%</span>
+        <span className={styles.cmd}>cat contact.txt</span>
+        <span className={term.cursor} aria-hidden="true" />
       </p>
 
-      <ul className="footer__links">
+      <ul className={styles.links}>
         <li>
           <a href={profile.x} target="_blank" rel="me noopener noreferrer">
-            <XIcon className="footer__icon" />
+            <XIcon className={styles.icon} />
             @t0p_l1ght
           </a>
         </li>
         <li>
           <a href={profile.github} target="_blank" rel="me noopener noreferrer">
-            <GitHubIcon className="footer__icon" />
+            <GitHubIcon className={styles.icon} />
             sa2taka
           </a>
         </li>
@@ -33,10 +37,7 @@ export function Footer() {
         </li>
       </ul>
 
-      <p className="footer__meta">
-        © {year} とっぷら
-        <span className="cursor" aria-hidden="true" />
-      </p>
+      <p className={styles.meta}>© {year} とっぷら</p>
     </footer>
   )
 }

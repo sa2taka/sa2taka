@@ -1,0 +1,183 @@
+.works {
+  padding: clamp(1rem, 4vh, 2rem) 0 clamp(3rem, 9vh, 5rem);
+}
+
+.heading {
+  margin: 0 0 1.6rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--text);
+  letter-spacing: 0.02em;
+}
+
+.host {
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+.featured {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    'tag tag'
+    'name go'
+    'desc go';
+  gap: 0.35rem 1rem;
+  align-items: center;
+  padding: 1.4rem 1.5rem;
+  margin-bottom: 1rem;
+  background: linear-gradient(180deg, var(--surface-2), var(--surface));
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s var(--ease-out);
+}
+
+.featured:hover {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-shadow);
+  transform: translateY(-2px);
+}
+
+.featuredTag {
+  grid-area: tag;
+  justify-self: start;
+  padding: 0.1rem 0.6rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  background: var(--accent-shadow);
+  border-radius: 999px;
+}
+
+.featuredName {
+  grid-area: name;
+  font-size: clamp(1.2rem, 5vw, 1.6rem);
+  font-weight: 700;
+  color: var(--text);
+}
+
+.featuredDesc {
+  grid-area: desc;
+  color: var(--text-dim);
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+
+.featuredGo {
+  grid-area: go;
+  align-self: center;
+  white-space: nowrap;
+  color: var(--accent);
+  font-size: 0.9rem;
+}
+
+.featured:hover .featuredGo .arrow {
+  transform: translateX(4px);
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--border);
+}
+
+.work {
+  position: relative;
+  border-bottom: 1px solid var(--border);
+  transition: background 0.18s ease;
+}
+
+.work::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--accent);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 0.2s var(--ease-out);
+}
+
+.work:hover {
+  background: var(--surface);
+}
+
+.work:hover::before {
+  transform: scaleY(1);
+}
+
+.link {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    'name arrow'
+    'desc arrow';
+  align-items: center;
+  gap: 0.1rem 1rem;
+  padding: 1rem 1.1rem;
+}
+
+.name {
+  grid-area: name;
+  font-weight: 500;
+  color: var(--text);
+  transition: color 0.18s ease;
+}
+
+.work:hover .name {
+  color: var(--accent);
+}
+
+.desc {
+  grid-area: desc;
+  color: var(--text-dim);
+  font-size: 0.84rem;
+  line-height: 1.6;
+}
+
+.desc::before {
+  content: '// ';
+  color: var(--tok-comment);
+}
+
+.arrow {
+  grid-area: arrow;
+  color: var(--text-muted);
+  transition: transform 0.2s var(--ease-out), color 0.18s ease;
+}
+
+.work:hover .arrow {
+  color: var(--accent);
+  transform: translateX(4px);
+}
+
+@media (max-width: 560px) {
+  .featured {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      'tag'
+      'name'
+      'desc'
+      'go';
+    gap: 0.5rem;
+  }
+
+  .featuredGo {
+    justify-self: start;
+  }
+
+  .link {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      'name'
+      'desc';
+  }
+
+  .arrow {
+    display: none;
+  }
+}

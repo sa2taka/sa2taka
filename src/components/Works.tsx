@@ -1,81 +1,58 @@
-import type { CSSProperties } from 'react'
 import type { Project } from '../data/projects'
 import { projects } from '../data/projects'
-import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion'
-import { useInView } from '../hooks/useInView'
+import term from '../styles/terminal.module.css'
+import styles from './Works.module.css'
 
-function revealClass(animate: boolean, inView: boolean): string {
-  if (!animate) return ''
-  return inView ? 'reveal is-in' : 'reveal'
-}
-
-function FeaturedWork({ project, animate }: { project: Project; animate: boolean }) {
-  const { ref, inView } = useInView<HTMLAnchorElement>()
-
+function FeaturedWork({ project }: { project: Project }) {
   return (
-    <a
-      ref={ref}
-      className={`featured ${revealClass(animate, inView)}`}
-      href={project.href}
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      <span className="featured__tag">main</span>
-      <span className="featured__name">
+    <a className={styles.featured} href={project.href} target="_blank" rel="noopener noreferrer">
+      <span className={styles.featuredTag}>main</span>
+      <span className={styles.featuredName}>
         {project.name}
-        <span className="host">.sa2taka.com</span>
+        <span className={styles.host}>.sa2taka.com</span>
       </span>
-      <span className="featured__desc">{project.description}</span>
-      <span className="featured__go">
-        開く <span className="arrow" aria-hidden="true">→</span>
+      <span className={styles.featuredDesc}>{project.description}</span>
+      <span className={styles.featuredGo}>
+        開く <span className={styles.arrow} aria-hidden="true">→</span>
       </span>
     </a>
   )
 }
 
-function ProjectRow({
-  project,
-  index,
-  animate,
-}: {
-  project: Project
-  index: number
-  animate: boolean
-}) {
-  const { ref, inView } = useInView<HTMLLIElement>()
-  const style = animate ? ({ '--i': index } as CSSProperties) : undefined
-
+function ProjectRow({ project }: { project: Project }) {
   return (
-    <li ref={ref} className={`work ${revealClass(animate, inView)}`} style={style}>
-      <a className="work__link" href={project.href} target="_blank" rel="noopener noreferrer">
-        <span className="work__name">
+    <li className={styles.work}>
+      <a className={styles.link} href={project.href} target="_blank" rel="noopener noreferrer">
+        <span className={styles.name}>
           {project.name}
-          <span className="host">.sa2taka.com</span>
+          <span className={styles.host}>.sa2taka.com</span>
         </span>
-        <span className="work__desc">{project.description}</span>
-        <span className="arrow" aria-hidden="true">→</span>
+        <span className={styles.desc}>{project.description}</span>
+        <span className={styles.arrow} aria-hidden="true">→</span>
       </a>
     </li>
   )
 }
 
-export function Works() {
-  const reduced = usePrefersReducedMotion()
-  const animate = !reduced
+export function Works({ active }: { active: boolean }) {
   const featured = projects.find((project) => project.featured)
   const rest = projects.filter((project) => !project.featured)
+  const headingClass = [styles.heading, term.command, active && term.active]
+    .filter(Boolean)
+    .join(' ')
 
   return (
-    <section className="works" id="works" aria-labelledby="works-heading">
-      <h2 className="section-heading" id="works-heading">
-        <span className="prompt-sigil">$</span> ls ~/works
+    <section className={styles.works} id="works" aria-labelledby="works-heading">
+      <h2 className={headingClass} id="works-heading">
+        <span className={term.promptSigil}>%</span> ls ~/works
+        <span className={term.cursor} aria-hidden="true" />
       </h2>
 
-      {featured && <FeaturedWork project={featured} animate={animate} />}
+      {featured && <FeaturedWork project={featured} />}
 
-      <ul className="work-list">
-        {rest.map((project, index) => (
-          <ProjectRow key={project.slug} project={project} index={index} animate={animate} />
+      <ul className={styles.list}>
+        {rest.map((project) => (
+          <ProjectRow key={project.slug} project={project} />
         ))}
       </ul>
     </section>

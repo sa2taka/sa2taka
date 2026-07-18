@@ -1,11 +1,12 @@
 import { useState } from 'react'
+import styles from './Avatar.module.css'
 
 export function Avatar() {
   const [failed, setFailed] = useState(false)
 
   if (failed) {
     return (
-      <div className="avatar avatar--fallback" aria-hidden="true">
+      <div className={`${styles.avatar} ${styles.fallback}`} aria-hidden="true">
         <span>&gt;_</span>
       </div>
     )
@@ -13,7 +14,7 @@ export function Avatar() {
 
   return (
     <img
-      className="avatar"
+      className={styles.avatar}
       src="/avatar.png"
       alt="とっぷら（@t0p_l1ght）のアイコン"
       width={72}
