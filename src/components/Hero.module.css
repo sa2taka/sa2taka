@@ -23,7 +23,7 @@
 .code {
   margin: 0;
   padding: 1.3rem 1.5rem;
-  background: var(--surface);
+  background: var(--card);
   border: 1px solid var(--border);
   border-left: 3px solid var(--accent);
   border-radius: var(--radius);

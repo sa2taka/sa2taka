@@ -16,7 +16,7 @@
  * active. The blinking cursor is shown only on the active command.
  */
 .command {
-  opacity: 0.4;
+  opacity: 0.6;
   transition: opacity 0.35s ease;
 }
 

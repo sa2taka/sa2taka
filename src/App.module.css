@@ -2,6 +2,13 @@
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
+  transition: opacity 0.7s ease;
+}
+
+/* The eyes have the screen to themselves; a click must not hit an unseen link. */
+.waiting {
+  opacity: 0;
+  pointer-events: none;
 }
 
 .main {
