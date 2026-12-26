@@ -17,7 +17,15 @@ pnpm preview    # ビルドしたものを確認
 
 - `src/page.tsx` 以下の React はビルド時に HTML を作るためだけに使う。ブラウザには送らない（`vite.config.ts` の `prerender`）。
 - CSS、スクリプト、フォントは `index.html` に埋め込む（同 `inlineAssets`）。
-- ブラウザで動くのは `src/client/` だけ。アイコンの目を動かす。
+- フォントはビルドのたびに、ページで使っている文字だけに絞る（同 `subsetFonts`）。文言を変えても手作業は要らない。
+- ブラウザで動くのは `src/client/` だけ。アイコンの目を動かす。最初の表示を待たせないように、描画のあとに動く。
+- 動きは `transform` と `clip-path` で付ける。幅や位置を変えると、そのたびにレイアウトの計算が走る。
+
+配信の設定は `public/_headers` にある。
+
+- HTML は 10 分だけブラウザに残す。その間の再訪問は通信なしで開くが、公開した直後は、10 分以内に見た人には前の版が出る。再読み込みすれば新しくなる。
+- `*.sa2taka.com` へのリンクは、マウスを乗せるか指が触れた時点で先に読み込む（Chrome 系だけ）。
+- `sa2taka.com` は常に HTTPS で開かせる（HSTS、1 年）。
 
 ## 内容を変える
 
@@ -41,10 +49,12 @@ pnpm preview    # ビルドしたものを確認
 | リンクとボタンの大きさ | 44px 以上（WCAG AAA） |
 | 自動で動くもの | 5 秒以内に止まる（WCAG 2.2.2） |
 | 横スクロール | 幅 320px まで出ない（WCAG 1.4.10） |
+| 読み込み中のずれ（CLS） | 0 |
+| 転送量 | 14KB 以内（最初の 1 往復で届く量） |
 
 ## フォント
 
-`src/fonts/jetbrains-mono-ascii.woff2` は JetBrains Mono の Regular から英数字と記号だけを抜いたもの。
+`src/fonts/jetbrains-mono-ascii.woff2` は JetBrains Mono の Regular から英数字と記号だけを抜いたもの。ビルドではここからさらに絞る。
 作り直すときは fonttools を使う。
 
 ```sh

@@ -1,3 +1,12 @@
+/*
+  Strict-Transport-Security: max-age=31536000
+
+# A repeat visit within 10 minutes opens without a request, and links to the other
+# sa2taka.com sites are fetched while they are pointed at.
+/
+  Cache-Control: public, max-age=600
+  Speculation-Rules: "data:application/speculationrules+json,{%22prefetch%22:[{%22where%22:{%22href_matches%22:%22https://*.sa2taka.com/*%22},%22eagerness%22:%22moderate%22}]}"
+
 /favicon.ico
   Cache-Control: public, max-age=604800
 
