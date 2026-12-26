@@ -3,12 +3,18 @@
   --bg-glow: #0c1e1d;
   --surface: #101a1c;
   --surface-2: #152426;
+  /* See-through, so that the eyes stay visible behind a card. */
+  --card: color-mix(in srgb, var(--surface) 55%, transparent);
+  --card-2: color-mix(in srgb, var(--surface-2) 55%, transparent);
   --border: #1c2b2d;
   --border-strong: #294143;
 
+  /* The eyes behind the page. Text has to stay readable on top of this. */
+  --eyes: #15282b;
+
   --text: #d7e3e2;
   --text-dim: #8ea2a2;
-  --text-muted: #627474;
+  --text-muted: #809494;
 
   --accent: #2dd4bf;
   --accent-strong: #5eead4;
@@ -19,7 +25,7 @@
   --tok-fn: #b6cbc8;
   --tok-prop: #8ea2a2;
   --tok-str: #2dd4bf;
-  --tok-comment: #5a7173;
+  --tok-comment: #809494;
 
   --radius-sm: 6px;
   --radius: 10px;
