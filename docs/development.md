@@ -55,12 +55,20 @@ pyftsubset JetBrainsMono-Regular.ttf --unicodes=U+20-7E,U+A9 --layout-features= 
 
 ## デプロイ
 
-Cloudflare Workers の静的アセットとして配信する。設定は `wrangler.jsonc`。
+`main` に push すると、Cloudflare の Workers Builds がビルドして https://sa2taka.com に公開する。
+Worker は `sa2taka-home` で、ドメインなどの設定は `wrangler.jsonc` にある。
+
+ビルドの設定は Cloudflare の管理画面（`sa2taka-home` → Settings → Builds）にある。
+
+| 項目 | 値 |
+|---|---|
+| Production branch | `main` |
+| Build command | `pnpm build` |
+| Deploy command | `npx wrangler deploy` |
+
+手元から公開するときは次のとおり。
 
 ```sh
 pnpm build
 npx wrangler deploy
 ```
-
-GitHub とつなぐ場合（Workers Builds）は、Build command を `pnpm build`、Deploy command を `npx wrangler deploy` にする。
-`sa2taka.com` は、Worker の Domains 画面から割り当てる。
