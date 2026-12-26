@@ -3,14 +3,8 @@
   --bg-glow: #0c1e1d;
   --surface: #101a1c;
   --surface-2: #152426;
-  /* See-through, so that the eyes stay visible behind a card. */
-  --card: color-mix(in srgb, var(--surface) 55%, transparent);
-  --card-2: color-mix(in srgb, var(--surface-2) 55%, transparent);
   --border: #1c2b2d;
   --border-strong: #294143;
-
-  /* The eyes behind the page. Text has to stay readable on top of this. */
-  --eyes: #15282b;
 
   --text: #d7e3e2;
   --text-dim: #8ea2a2;
@@ -31,7 +25,11 @@
   --radius: 10px;
   --radius-lg: 14px;
 
-  --content-width: 780px;
+  /* The way of the eyes from the portrait to the top bar. See useDock. */
+  --eyes-left: 0;
+  --eyes-docked: 0;
+
+  --content-width: 880px;
   --gutter: clamp(1.25rem, 5vw, 2.5rem);
 
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);

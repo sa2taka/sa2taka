@@ -26,7 +26,7 @@
   align-items: center;
   padding: 1.4rem 1.5rem;
   margin-bottom: 1rem;
-  background: linear-gradient(180deg, var(--card-2), var(--card));
+  background: linear-gradient(180deg, var(--surface-2), var(--surface));
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-lg);
   transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s var(--ease-out);
@@ -103,7 +103,7 @@
 }
 
 .work:hover {
-  background: var(--card);
+  background: var(--surface);
 }
 
 .work:hover::before {

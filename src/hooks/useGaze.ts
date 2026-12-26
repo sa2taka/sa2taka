@@ -1,5 +1,5 @@
 import { useEffect, useRef, type RefObject } from 'react'
-import { EYES, EYES_VIEW_BOX_WIDTH } from '../components/Eyes'
+import { EYES, EYES_VIEW_BOX } from '../components/Eyes'
 import { prefersReducedMotion } from '../lib/prefersReducedMotion'
 
 type Point = { x: number; y: number }
@@ -15,19 +15,18 @@ const TOUCH_HOLD_MS = 1500
 
 const AHEAD: Point = { x: 0, y: 0 }
 
-/** What the eyes do during the opening: look left, right, then ahead. */
-const INTRO_GLANCES = [
-  { at: 800, look: { x: -REACH.x, y: 0 } },
-  { at: 1200, look: { x: REACH.x, y: 0 } },
-  { at: 1600, look: AHEAD },
+/** What the eyes do once they open: glance at the profile next to them, then ahead. */
+const BOOT_GLANCES = [
+  { at: 2000, look: { x: -REACH.x, y: 0 } },
+  { at: 2400, look: AHEAD },
 ]
 
 /**
  * Turns the `[data-pupil]` elements of an <Eyes> towards the pointer. Moves the
  * DOM nodes directly, since re-rendering on every pointer move would be wasteful.
  */
-export function useGaze(ref: RefObject<SVGSVGElement | null>, intro: boolean) {
-  // Outlives the switch from the opening to following, so the pupils do not jump.
+export function useGaze(ref: RefObject<SVGSVGElement | null>, booting: boolean) {
+  // Outlives the switch from booting to following, so the pupils do not jump.
   const position = useRef<Point[]>(EYES.map(() => ({ ...AHEAD })))
 
   useEffect(() => {
@@ -70,7 +69,7 @@ export function useGaze(ref: RefObject<SVGSVGElement | null>, intro: boolean) {
 
     const lookAt = (event: PointerEvent) => {
       const box = svg.getBoundingClientRect()
-      const scale = box.width / EYES_VIEW_BOX_WIDTH
+      const scale = box.width / EYES_VIEW_BOX.width
       turn(
         EYES.map(({ cx, cy }) => {
           const dx = (event.clientX - box.left) / scale - cx
@@ -85,8 +84,8 @@ export function useGaze(ref: RefObject<SVGSVGElement | null>, intro: boolean) {
       if (event.pointerType !== 'mouse') timers.push(window.setTimeout(lookAhead, TOUCH_HOLD_MS))
     }
 
-    if (intro) {
-      for (const { at, look } of INTRO_GLANCES) {
+    if (booting) {
+      for (const { at, look } of BOOT_GLANCES) {
         timers.push(window.setTimeout(() => turn(pupils.map(() => look)), at))
       }
     } else {
@@ -103,5 +102,5 @@ export function useGaze(ref: RefObject<SVGSVGElement | null>, intro: boolean) {
       window.removeEventListener('pointerdown', lookAt)
       document.documentElement.removeEventListener('pointerleave', onLeave)
     }
-  }, [ref, intro])
+  }, [ref, booting])
 }

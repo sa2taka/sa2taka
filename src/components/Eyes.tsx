@@ -3,15 +3,14 @@ import styles from './Eyes.module.css'
 
 /*
  * The eyes of the sa2taka icon, traced from the original ASCII art: 1 unit = 1px
- * of the 258px icon. The left brow sits closer to the nose than the right one
- * does. That offset is what gives the face its expression, so keep it.
+ * of the 258px icon. The original left brow is 5px further right; here both brows
+ * sit the same way over their eye.
  */
-export const EYES_VIEW_BOX_WIDTH = 66
-const EYES_VIEW_BOX_HEIGHT = 36
+export const EYES_VIEW_BOX = { width: 66, height: 36 }
 const BROW_Y = 5.5
 
 export const EYES = [
-  { cx: 14.5, cy: 25, browX: 21 },
+  { cx: 14.5, cy: 25, browX: 16 },
   { cx: 51.5, cy: 25, browX: 53 },
 ] as const
 
@@ -26,7 +25,7 @@ export function Eyes({ className, ref }: EyesProps) {
     <svg
       ref={ref}
       className={className}
-      viewBox={`0 0 ${EYES_VIEW_BOX_WIDTH} ${EYES_VIEW_BOX_HEIGHT}`}
+      viewBox={`0 0 ${EYES_VIEW_BOX.width} ${EYES_VIEW_BOX.height}`}
       aria-hidden="true"
     >
       {EYES.map(({ cx, cy, browX }) => (

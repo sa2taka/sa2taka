@@ -1,9 +1,9 @@
-import type { ReactNode } from 'react'
+import type { CSSProperties, ReactNode, Ref } from 'react'
 import { profile } from '../data/profile'
 import term from '../styles/terminal.module.css'
 import styles from './Hero.module.css'
-import { Avatar } from './Avatar'
 import { XIcon } from './Icons'
+import { Portrait } from './Portrait'
 
 const codeLines: ReactNode[] = [
   <>
@@ -29,13 +29,18 @@ const codeLines: ReactNode[] = [
   <>{'}'}</>,
 ]
 
-export function Hero({ active }: { active: boolean }) {
+type HeroProps = {
+  active: boolean
+  booting: boolean
+  portrait: Ref<SVGSVGElement>
+}
+
+export function Hero({ active, booting, portrait }: HeroProps) {
   const promptClass = [styles.prompt, term.command, active && term.active].filter(Boolean).join(' ')
 
   return (
-    <section className={styles.hero} id="top">
-      <div className={styles.head}>
-        <Avatar />
+    <section className={`${styles.hero} ${booting ? styles.booting : ''}`} id="top">
+      <div className={styles.terminal}>
         <p className={promptClass}>
           <span className={term.promptUser}>
             {profile.handles.x}@{profile.handles.github}
@@ -45,17 +50,25 @@ export function Hero({ active }: { active: boolean }) {
           <span className={styles.cmd}>whoami</span>
           <span className={term.cursor} aria-hidden="true" />
         </p>
-      </div>
 
-      <pre className={styles.code} aria-label="プロフィール">
-        <code>
-          {codeLines.map((line, index) => (
-            <span className={styles.codeLine} key={index}>
-              {line}
-            </span>
-          ))}
-        </code>
-      </pre>
+        <div className={styles.portrait}>
+          <Portrait ref={portrait} />
+        </div>
+
+        <pre className={styles.code} aria-label="プロフィール">
+          <code>
+            {codeLines.map((line, index) => (
+              <span
+                className={styles.codeLine}
+                key={index}
+                style={{ '--line': index } as CSSProperties}
+              >
+                {line}
+              </span>
+            ))}
+          </code>
+        </pre>
+      </div>
 
       <p className={styles.tagline}>{profile.tagline}</p>
 
