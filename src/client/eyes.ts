@@ -21,14 +21,39 @@ const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches
 const clamp = (value: number) => Math.min(Math.max(value, 0), 1)
 const mix = (from: number, to: number, amount: number) => from + (to - from) * amount
 
+const portrait = document.querySelector<SVGSVGElement>('[data-portrait]')!
+const eyes = portrait.querySelector<SVGGElement>('[data-eyes]')!
+
+/** Where the eyes belong in the portrait, whether or not they are there. */
+function placeInPortrait() {
+  // From icon px to the screen, wherever the drawing sits in its box.
+  const { a: unit, e, f } = portrait.getScreenCTM()!
+  return { left: e + EYES_BOX.x * unit, top: f + EYES_BOX.y * unit, unit }
+}
+
+/**
+ * Until the page scrolls the eyes are just a part of the portrait, so they show up with
+ * it however the page was opened, even if this script never runs.
+ */
+export function wakeEyes() {
+  const onScroll = () => {
+    if (!scrollY) return
+    removeEventListener('scroll', onScroll)
+    removeEventListener('pageshow', onScroll)
+    leavePortrait()
+  }
+  addEventListener('scroll', onScroll, { passive: true })
+  // A reload may open the page further down without a scroll event.
+  addEventListener('pageshow', onScroll)
+  if (!reducedMotion) followPointer()
+}
+
 /**
  * Takes the eyes out of the portrait and puts them in a zero-height sticky line of
  * their own. The line starts level with the face and sticks in the top bar, so the
  * browser does the vertical travel and the eyes never lag behind the page.
  */
-export function moveEyes() {
-  const portrait = document.querySelector<SVGSVGElement>('[data-portrait]')!
-  const eyes = portrait.querySelector<SVGGElement>('[data-eyes]')!
+function leavePortrait() {
   const slot = document.querySelector<HTMLElement>('[data-eyes-slot]')!
   const brand = document.querySelector<HTMLElement>('[data-brand]')!
   const bar = brand.closest('header')!
@@ -41,10 +66,9 @@ export function moveEyes() {
   line.append(svg)
 
   // Sized and placed before it enters the page, so that nothing is seen to move.
-  dock(line, svg, portrait, slot, brand, bar)
+  dock(line, svg, slot, brand, bar)
   svg.append(eyes)
   bar.after(line)
-  if (!reducedMotion) followPointer(svg)
 }
 
 /**
@@ -56,7 +80,6 @@ export function moveEyes() {
 function dock(
   line: HTMLElement,
   svg: SVGSVGElement,
-  portrait: SVGSVGElement,
   slot: HTMLElement,
   brand: HTMLElement,
   bar: HTMLElement,
@@ -88,15 +111,10 @@ function dock(
   }
 
   const measure = () => {
-    // From icon px to the screen, wherever the drawing sits in its box.
-    const { a: unit, e: left, f: top } = portrait.getScreenCTM()!
+    const { left, top, unit } = placeInPortrait()
     const target = slot.getBoundingClientRect()
     const barTop = bar.getBoundingClientRect().top
-    start = {
-      x: left + EYES_BOX.x * unit,
-      y: top + scrollY + EYES_BOX.y * unit,
-      width: EYES_BOX.width * unit,
-    }
+    start = { x: left, y: top + scrollY, width: EYES_BOX.width * unit }
     const height = (target.width / EYES_BOX.width) * EYES_BOX.height
     end = {
       x: target.left,
@@ -125,8 +143,8 @@ function dock(
 }
 
 /** Turns the pupils towards the pointer, and blinks now and then while it moves. */
-function followPointer(svg: SVGSVGElement) {
-  const pupils = [...svg.querySelectorAll<SVGGElement>('[data-pupil]')].map((element) => ({
+function followPointer() {
+  const pupils = [...eyes.querySelectorAll<SVGGElement>('[data-pupil]')].map((element) => ({
     element,
     x: 0,
     y: 0,
@@ -175,11 +193,15 @@ function followPointer(svg: SVGSVGElement) {
   }
 
   const lookAt = (event: PointerEvent) => {
+    const svg = eyes.ownerSVGElement!
     const box = svg.getBoundingClientRect()
-    const scale = box.width / EYES_BOX.width
+    const { left, top, unit } =
+      svg === portrait
+        ? placeInPortrait()
+        : { left: box.left, top: box.top, unit: box.width / EYES_BOX.width }
     pupils.forEach((pupil, index) => {
-      const dx = (event.clientX - box.left) / scale - EYES[index].cx
-      const dy = (event.clientY - box.top) / scale - EYES[index].cy
+      const dx = (event.clientX - left) / unit - EYES[index].cx
+      const dy = (event.clientY - top) / unit - EYES[index].cy
       const distance = Math.hypot(dx, dy) || 1
       const amount = Math.min(distance / FULL_TURN, 1) / distance
       pupil.toX = dx * amount * REACH.x
