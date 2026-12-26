@@ -65,6 +65,7 @@ Worker は `sa2taka-home` で、ドメインなどの設定は `wrangler.jsonc` 
 | Production branch | `main` |
 | Build command | `pnpm build` |
 | Deploy command | `npx wrangler deploy` |
+| API token | `word-search build token`（`word-search` と共用。消すと両方の公開が止まる） |
 
 手元から公開するときは次のとおり。
 
