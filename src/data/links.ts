@@ -35,7 +35,7 @@ export const tools: Link[] = [
   {
     name: 'shinrichi',
     href: 'https://shinrichi.sa2taka.com',
-    description: '論理式から真理値表を作ります。',
+    description: '論理式から真理値表とカルノー図を作ります。',
   },
   {
     name: 'pdf-fox',
