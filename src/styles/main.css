@@ -1,4 +1,4 @@
-/* Printable ASCII only, so that it is small enough to be part of the page. */
+/* Printable ASCII only. The build keeps just the characters that the page uses. */
 @font-face {
   font-family: 'JetBrains Mono';
   src: url('../fonts/jetbrains-mono-ascii.woff2') format('woff2');
@@ -165,8 +165,6 @@ a:hover {
 
 .prompt-command {
   display: inline-block;
-  overflow: hidden;
-  vertical-align: bottom;
 }
 
 .prompt-cursor {
@@ -369,6 +367,10 @@ h2 {
     animation: type 0.3s 0.1s steps(6) backwards;
   }
 
+  .prompt-cursor {
+    animation: advance 0.3s 0.1s steps(6) backwards;
+  }
+
   .portrait {
     animation: print 0.35s 0.45s steps(15) backwards;
   }
@@ -382,12 +384,19 @@ h2 {
   }
 }
 
+/* Clipped and shifted rather than resized, which would lay the page out at every step. */
 @keyframes type {
   from {
-    width: 0;
+    clip-path: inset(0 100% 0 0);
   }
   to {
-    width: 6ch;
+    clip-path: inset(0);
+  }
+}
+
+@keyframes advance {
+  from {
+    transform: translateX(-6ch);
   }
 }
 

@@ -38,11 +38,12 @@ export function moveEyes() {
   line.ariaHidden = 'true'
   const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg')
   svg.setAttribute('viewBox', `0 0 ${EYES_BOX.width} ${EYES_BOX.height}`)
-  svg.append(eyes)
   line.append(svg)
-  bar.after(line)
 
+  // Sized and placed before it enters the page, so that nothing is seen to move.
   dock(line, svg, portrait, slot, brand, bar)
+  svg.append(eyes)
+  bar.after(line)
   if (!reducedMotion) followPointer(svg)
 }
 
@@ -115,7 +116,7 @@ function dock(
     place()
   }
 
-  // Also reports the first size, right after the first layout.
+  measure()
   const observer = new ResizeObserver(measure)
   observer.observe(document.body)
   observer.observe(portrait)

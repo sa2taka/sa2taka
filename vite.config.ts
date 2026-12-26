@@ -1,3 +1,4 @@
+import subsetFont from 'subset-font'
 import { createServer, defineConfig, type Plugin, type ViteDevServer } from 'vite'
 
 /** Puts the page rendered from src/page.tsx into index.html, in dev and in the build. */
@@ -33,12 +34,26 @@ function prerender(): Plugin {
   }
 }
 
+/** Cuts the font in the styles down to the characters that the page shows. */
+async function subsetFonts(css: string, html: string): Promise<string> {
+  // The characters that may be written as an entity are always kept.
+  const text = `<>&"'${html.replace(/<[^>]*>/g, '')}`
+  const prefix = 'data:font/woff2;base64,'
+  const [before, ...fonts] = css.split(prefix)
+  const smaller = fonts.map(async (rest) => {
+    const base64 = rest.match(/^[\w+/=]+/)![0]
+    const font = await subsetFont(Buffer.from(base64, 'base64'), text, { targetFormat: 'woff2' })
+    return prefix + font.toString('base64') + rest.slice(base64.length)
+  })
+  return before + (await Promise.all(smaller)).join('')
+}
+
 /** Moves the script and the styles into index.html, so that the page is a single request. */
 function inlineAssets(): Plugin {
   return {
     name: 'inline-assets',
     enforce: 'post',
-    generateBundle(_, bundle) {
+    async generateBundle(_, bundle) {
       const page = bundle['index.html']
       if (page?.type !== 'asset') return
       let html = String(page.source)
@@ -49,7 +64,8 @@ function inlineAssets(): Plugin {
           html = html.replace(new RegExp(`\\s*<script[^>]*${fileName}[^>]*></script>`), '')
           html = html.replace('</body>', () => `${script}</body>`)
         } else if (fileName.endsWith('.css')) {
-          const style = `<style>${String(file.source).trim()}</style>`
+          const css = await subsetFonts(String(file.source).trim(), html)
+          const style = `<style>${css}</style>`
           html = html.replace(new RegExp(`<link[^>]*${fileName}[^>]*>`), () => style)
         } else {
           continue
