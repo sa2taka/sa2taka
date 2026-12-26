@@ -1,34 +1,44 @@
-import type { Ref } from 'react'
-import styles from './Portrait.module.css'
+import { EYES, EYES_BOX, PORTRAIT_VIEW_BOX } from '../geometry'
 import { HOOD_ATS, OUTLINE } from './portraitPaths'
 
-/** The drawn part of the icon, in icon px. */
-export const PORTRAIT_VIEW_BOX = { x: 38, y: 18, width: 208, height: 240 }
-/** Where the <Eyes> view box starts on the portrait, in icon px. */
-export const PORTRAIT_EYES = { x: 76.5, y: 130 }
+const BROW_Y = 5.5
 
-/** The icon as line art, with empty sockets: <TravellingEyes> puts the eyes in. */
-export function Portrait({ ref }: { ref: Ref<SVGSVGElement> }) {
+/** The icon as line art. src/client/eyes.ts takes the `data-eyes` group out and moves it. */
+export function Portrait() {
   const { x, y, width, height } = PORTRAIT_VIEW_BOX
 
   return (
     <svg
-      ref={ref}
-      className={styles.portrait}
+      className="portrait"
       viewBox={`${x} ${y} ${width} ${height}`}
       role="img"
       aria-label="sa2taka のアイコン"
+      data-portrait
     >
-      <path className={styles.outline} d={OUTLINE} />
+      <path className="portrait-outline" d={OUTLINE} />
       {HOOD_ATS.map(([cx, cy]) => (
         <text
-          className={styles.at}
+          className="portrait-at"
           key={`${cx} ${cy}`}
           transform={`translate(${cx} ${cy + 3.4}) scale(1.2 1)`}
         >
           @
         </text>
       ))}
+      <g transform={`translate(${EYES_BOX.x} ${EYES_BOX.y})`}>
+        <g className="eyes" data-eyes>
+          {EYES.map(({ cx, cy, browX }) => (
+            <g key={cx}>
+              <path
+                d={`M${browX - 7} ${BROW_Y}q2.4 -2.8 7 -2.8t7 2.8M${cx - 9.2} ${cy - 7.4}q-5.4 7.4 0 14.8M${cx + 9.2} ${cy - 7.4}q5.4 7.4 0 14.8`}
+              />
+              <g data-pupil>
+                <circle cx={cx} cy={cy} r={7} />
+              </g>
+            </g>
+          ))}
+        </g>
+      </g>
     </svg>
   )
 }
