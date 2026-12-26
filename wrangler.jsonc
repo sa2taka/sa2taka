@@ -5,5 +5,7 @@
   // Static files only: without a script, requests are served straight from the edge.
   "assets": {
     "directory": "./dist"
-  }
+  },
+  // Listing the domain here also keeps the workers.dev address off.
+  "routes": [{ "pattern": "sa2taka.com", "custom_domain": true }]
 }
