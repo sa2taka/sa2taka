@@ -10,7 +10,9 @@ export function Footer({ active }: { active: boolean }) {
   return (
     <footer className={styles.footer} id="contact">
       <p className={promptClass}>
-        <span className={term.promptUser}>t0p_l1ght@sa2taka</span>
+        <span className={term.promptUser}>
+          {profile.handles.x}@{profile.handles.github}
+        </span>
         <span className={term.promptPath}>~</span>
         <span className={term.promptSigil}>%</span>
         <span className={styles.cmd}>cat contact.txt</span>
@@ -21,13 +23,13 @@ export function Footer({ active }: { active: boolean }) {
         <li>
           <a href={profile.x} target="_blank" rel="me noopener noreferrer">
             <XIcon className={styles.icon} />
-            @t0p_l1ght
+            @{profile.handles.x}
           </a>
         </li>
         <li>
           <a href={profile.github} target="_blank" rel="me noopener noreferrer">
             <GitHubIcon className={styles.icon} />
-            sa2taka
+            {profile.handles.github}
           </a>
         </li>
         <li>
@@ -37,7 +39,7 @@ export function Footer({ active }: { active: boolean }) {
         </li>
       </ul>
 
-      <p className={styles.meta}>© {year} とっぷら</p>
+      <p className={styles.meta}>© {year} {profile.name}</p>
     </footer>
   )
 }

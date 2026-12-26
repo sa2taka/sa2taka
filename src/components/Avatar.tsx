@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { profile } from '../data/profile'
 import styles from './Avatar.module.css'
 
 export function Avatar() {
@@ -16,7 +17,7 @@ export function Avatar() {
     <img
       className={styles.avatar}
       src="/avatar.png"
-      alt="とっぷら（@t0p_l1ght）のアイコン"
+      alt={`${profile.name}（@${profile.handles.x}）のアイコン`}
       width={72}
       height={72}
       loading="eager"

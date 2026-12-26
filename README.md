@@ -23,7 +23,8 @@ X（@t0p_l1ght）のアイコンを `public/avatar.png` として置けば差し
 ## 掲載プロジェクトの編集
 
 `src/data/projects.ts` の配列を編集する。`featured: true` を付けたものが `main` として上部に大きく表示される。
-プロフィール（名前・各種リンク・タグライン）は `src/data/profile.ts`。
+プロフィール（名前・ハンドル・肩書き・各種リンク・タグライン）は `src/data/profile.ts`。
+ページタイトルと OGP は連動しないので、`index.html` も合わせて直す。
 
 ## Cloudflare Pages へのデプロイ
 

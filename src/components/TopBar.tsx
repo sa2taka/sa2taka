@@ -17,7 +17,7 @@ export function TopBar() {
           href={profile.x}
           target="_blank"
           rel="me noopener noreferrer"
-          aria-label="X (@t0p_l1ght)"
+          aria-label={`X (@${profile.handles.x})`}
         >
           <XIcon />
         </a>
@@ -26,7 +26,7 @@ export function TopBar() {
           href={profile.github}
           target="_blank"
           rel="me noopener noreferrer"
-          aria-label="GitHub (sa2taka)"
+          aria-label={`GitHub (${profile.handles.github})`}
         >
           <GitHubIcon />
         </a>
