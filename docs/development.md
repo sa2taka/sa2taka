@@ -18,7 +18,7 @@ pnpm preview    # ビルドしたものを確認
 - `src/page.tsx` 以下の React はビルド時に HTML を作るためだけに使う。ブラウザには送らない（`vite.config.ts` の `prerender`）。
 - CSS、スクリプト、フォントは `index.html` に埋め込む（同 `inlineAssets`）。
 - フォントはビルドのたびに、ページで使っている文字だけに絞る（同 `subsetFonts`）。文言を変えても手作業は要らない。
-- ブラウザで動くのは `src/client/` だけ。アイコンの目を動かす。最初の表示を待たせないように、描画のあとに動く。
+- ブラウザで動くのは `src/client/` だけ。アイコンの目を動かす。
 - 動きは `transform` と `clip-path` で付ける。幅や位置を変えると、そのたびにレイアウトの計算が走る。
 
 配信の設定は `public/_headers` にある。
@@ -37,6 +37,7 @@ pnpm preview    # ビルドしたものを確認
 
 - アイコンは元の AA をなぞった SVG（`src/components/Portrait.tsx`）。
 - `whoami` を打つと AA が出て目が開くまでの動きは CSS だけで、1.2 秒で終わる。文字は最初から読める。
+- 目は、最初にスクロールするまで AA の一部のまま。開いた時点でスクリプトが目を動かすと、ブラウザが先読みしたページなどで目が消えることがある。
 - スクロールすると目だけがトップバーへ移り、マウスやタップした場所を見続ける（`src/client/eyes.ts`）。
 - OS の「視差効果を減らす」が有効なら、どれも動かない。
 - favicon も同じ目。16px では輪郭の線が潰れるので、眉と黒目だけの絵にしている。元の絵は `docs/favicon/` にあり、`public/favicon.ico`（16、32、48px）と `public/apple-touch-icon.png`（180px）はそこから書き出したもの。
