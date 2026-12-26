@@ -11,20 +11,20 @@ const codeLines: ReactNode[] = [
   </>,
   <>
     {'  '}
-    <span className={styles.tokProp}>name</span>: <span className={styles.tokStr}>"とっぷら"</span>,
+    <span className={styles.tokProp}>name</span>: <span className={styles.tokStr}>"{profile.name}"</span>,
   </>,
   <>
     {'  '}
-    <span className={styles.tokProp}>aliases</span>: [<span className={styles.tokStr}>"t0p_l1ght"</span>,{' '}
-    <span className={styles.tokStr}>"sa2taka"</span>],
+    <span className={styles.tokProp}>aliases</span>: [<span className={styles.tokStr}>"{profile.handles.x}"</span>
+    , <span className={styles.tokStr}>"{profile.handles.github}"</span>],
   </>,
   <>
     {'  '}
-    <span className={styles.tokProp}>role</span>: <span className={styles.tokStr}>"Software Engineer"</span>,
+    <span className={styles.tokProp}>role</span>: <span className={styles.tokStr}>"{profile.role}"</span>,
   </>,
   <>
     {'  '}
-    <span className={styles.tokProp}>mainLanguage</span>: <span className={styles.tokStr}>"TypeScript"</span>,
+    <span className={styles.tokProp}>mainLanguage</span>: <span className={styles.tokStr}>"{profile.mainLanguage}"</span>,
   </>,
   <>{'}'}</>,
 ]
@@ -37,7 +37,9 @@ export function Hero({ active }: { active: boolean }) {
       <div className={styles.head}>
         <Avatar />
         <p className={promptClass}>
-          <span className={term.promptUser}>t0p_l1ght@sa2taka</span>
+          <span className={term.promptUser}>
+            {profile.handles.x}@{profile.handles.github}
+          </span>
           <span className={term.promptPath}>~</span>
           <span className={term.promptSigil}>%</span>
           <span className={styles.cmd}>whoami</span>
@@ -65,7 +67,7 @@ export function Hero({ active }: { active: boolean }) {
           rel="me noopener noreferrer"
         >
           <XIcon className={styles.btnIcon} />
-          @t0p_l1ght をフォロー
+          @{profile.handles.x} をフォロー
         </a>
         <a
           className={`${styles.btn} ${styles.btnGhost}`}

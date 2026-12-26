@@ -44,6 +44,8 @@
 
 html {
   scroll-behavior: smooth;
+  /* Keep anchor targets clear of the sticky TopBar. */
+  scroll-padding-top: 3.5rem;
 }
 
 body {
