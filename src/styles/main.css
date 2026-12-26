@@ -1,0 +1,418 @@
+/* Printable ASCII only, so that it is small enough to be part of the page. */
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('../fonts/jetbrains-mono-ascii.woff2') format('woff2');
+  unicode-range: U+20-7E, U+A9;
+}
+
+:root {
+  --bg: #131313;
+  --text: #ececec;
+  --dim: #b8b8b8;
+  --line: #3d3d3d;
+  --accent: #2dd4bf;
+
+  --gutter: clamp(1rem, 5vw, 2.5rem);
+  --bar: 3.5rem;
+
+  color-scheme: dark;
+}
+
+/* The drawing takes its colours from the page, which high contrast modes replace. */
+@media (forced-colors: active) {
+  :root {
+    --bg: Canvas;
+    --text: CanvasText;
+    --dim: CanvasText;
+    --line: CanvasText;
+    --accent: LinkText;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  /* Keeps anchor targets and focused links clear of the top bar. */
+  scroll-padding-top: calc(var(--bar) + 1rem);
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family:
+    'JetBrains Mono', ui-monospace, Menlo, Consolas, 'Hiragino Kaku Gothic ProN', 'BIZ UDGothic',
+    'Noto Sans JP', monospace;
+  line-height: 1.8;
+}
+
+main,
+.footer {
+  max-width: calc(55rem + var(--gutter) * 2);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+main {
+  padding-top: clamp(1rem, 6vh, 4rem);
+}
+
+h1,
+h2,
+p,
+ul {
+  margin: 0;
+  padding: 0;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.3em;
+}
+
+a:hover {
+  color: var(--accent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.icon {
+  width: 1.25em;
+  height: 1.25em;
+  fill: currentColor;
+}
+
+/* Top bar */
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--bar);
+  padding: 0 var(--gutter);
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+
+.topbar a {
+  display: flex;
+  align-items: center;
+  height: 2.75rem;
+  text-decoration: none;
+}
+
+.brand {
+  /* How close the eyes are to their place in the bar, from 0 to 1. */
+  --docked: 0;
+  --eyes: 42px;
+  position: relative;
+}
+
+.brand-sigil {
+  width: 3ch;
+  color: var(--accent);
+}
+
+.brand-eyes {
+  align-self: stretch;
+  width: var(--eyes);
+  margin-left: 1ch;
+}
+
+.nav {
+  display: flex;
+  /* The icons line up with the edge of the page, not their click area. */
+  margin-right: -0.75rem;
+}
+
+.nav a {
+  justify-content: center;
+  min-width: 2.75rem;
+  padding: 0 0.5rem;
+}
+
+/* The terminal */
+
+.terminal {
+  display: grid;
+  grid-template:
+    'prompt portrait' auto
+    'profile portrait' 1fr
+    / 1fr minmax(0, 21rem);
+  column-gap: 2rem;
+  margin-bottom: clamp(2.5rem, 6vh, 4rem);
+  padding: 1.5rem 1.75rem;
+  border: 1px solid var(--line);
+}
+
+.prompt {
+  grid-area: prompt;
+}
+
+.prompt-user {
+  color: var(--accent);
+}
+
+.prompt-command {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+
+.prompt-cursor {
+  display: inline-block;
+  width: 1ch;
+  height: 1.2em;
+  margin-left: 0.3ch;
+  background: var(--text);
+  vertical-align: -0.2em;
+}
+
+.portrait {
+  grid-area: portrait;
+  align-self: center;
+  width: 100%;
+}
+
+.portrait-outline {
+  fill: none;
+  stroke: var(--dim);
+  stroke-width: 0.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.portrait-at {
+  fill: var(--accent);
+  font-size: 11.5px;
+  text-anchor: middle;
+}
+
+.profile {
+  grid-area: profile;
+  align-self: center;
+}
+
+h1 {
+  font-size: 2.5rem;
+  line-height: 1.3;
+}
+
+.handles {
+  margin-bottom: 1rem;
+  color: var(--dim);
+}
+
+.follow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  margin-top: 1.25rem;
+  padding: 0 1rem;
+  border: 1px solid;
+  text-decoration: none;
+}
+
+/* On a phone the portrait comes first and fills most of the screen. */
+@media (max-width: 45rem) {
+  .terminal {
+    grid-template:
+      'prompt'
+      'portrait'
+      'profile'
+      / 1fr;
+    row-gap: 1.25rem;
+    padding: 1rem;
+  }
+
+  .prompt {
+    font-size: clamp(0.875rem, 4vw, 1rem);
+  }
+
+  /* No room next to the site name, so here the eyes take the place of `>_`. */
+  .brand-sigil {
+    opacity: calc(1 - (var(--docked) - 0.4) * 2.5);
+  }
+
+  .brand-eyes {
+    position: absolute;
+    inset: 0 auto 0 0;
+    margin: 0;
+  }
+
+  .brand-name {
+    transform: translateX(calc((var(--eyes) - 2ch) * var(--docked)));
+  }
+
+  /* 70% of the screen, less the top bar and the prompt above it. */
+  .portrait {
+    height: calc(70svh - 7.5rem);
+    min-height: 16rem;
+  }
+}
+
+@media (max-width: 22rem) {
+  .brand {
+    --eyes: 32px;
+  }
+}
+
+/* The eyes. Once src/client/eyes.ts has moved them they live in .eyes-line. */
+
+.eyes {
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 0.85;
+  stroke-linecap: round;
+}
+
+.eyes circle {
+  fill: var(--text);
+  stroke: none;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.eyes-line {
+  position: sticky;
+  z-index: 2;
+  height: 0;
+  pointer-events: none;
+}
+
+.eyes-line svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  overflow: visible;
+  transform-origin: 0 0;
+}
+
+/* Lists */
+
+.links {
+  margin-bottom: 3.5rem;
+}
+
+h2 {
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--line);
+  font-size: 1.25rem;
+}
+
+.links ul {
+  list-style: none;
+}
+
+/* The whole row is clickable, but only the address is the name of the link. */
+.links li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 19rem 1fr;
+  gap: 0 1.5rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.links a {
+  color: var(--dim);
+  overflow-wrap: anywhere;
+}
+
+.links a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.links b {
+  color: var(--text);
+  font-weight: inherit;
+}
+
+.links li:hover :is(a, b) {
+  color: var(--accent);
+}
+
+@media (max-width: 45rem) {
+  .links li {
+    grid-template-columns: 1fr;
+  }
+}
+
+.footer {
+  padding-bottom: 3rem;
+  color: var(--dim);
+}
+
+/*
+ * `whoami` is typed and the face is printed as its answer, a line at a time; then
+ * the eyes open. It takes 1.2s and never holds back any text.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  .prompt-command {
+    animation: type 0.3s 0.1s steps(6) backwards;
+  }
+
+  .portrait {
+    animation: print 0.35s 0.45s steps(15) backwards;
+  }
+
+  .eyes {
+    animation: appear 0.01s 0.6s backwards;
+  }
+
+  .eyes circle {
+    animation: open 0.4s 0.8s backwards;
+  }
+}
+
+@keyframes type {
+  from {
+    width: 0;
+  }
+  to {
+    width: 6ch;
+  }
+}
+
+@keyframes print {
+  from {
+    clip-path: inset(0 0 100%);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Closed, open, one quick blink. */
+@keyframes open {
+  0%,
+  70% {
+    transform: scaleY(0.07);
+  }
+  30% {
+    transform: none;
+  }
+}

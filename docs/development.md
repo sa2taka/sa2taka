@@ -1,0 +1,65 @@
+# 開発メモ
+
+ルートの README は GitHub のプロフィールに表示されるので、開発の話はここに書く。
+
+## コマンド
+
+```sh
+pnpm install
+pnpm dev        # 開発サーバー
+pnpm build      # 型チェックと本番ビルド（dist/ に出力）
+pnpm preview    # ビルドしたものを確認
+```
+
+## 仕組み
+
+速さを優先して、ページは HTML 1 枚にまとめている。
+
+- `src/page.tsx` 以下の React はビルド時に HTML を作るためだけに使う。ブラウザには送らない（`vite.config.ts` の `prerender`）。
+- CSS、スクリプト、フォントは `index.html` に埋め込む（同 `inlineAssets`）。
+- ブラウザで動くのは `src/client/` だけ。アイコンの目を動かす。
+
+## 内容を変える
+
+- ブログとツールの一覧: `src/data/links.ts`
+- 名前、ハンドル、紹介文: `src/data/profile.ts`
+- ページタイトルと OGP: `index.html`（上の 2 つとは連動しない）
+
+## アイコンの目
+
+- アイコンは元の AA をなぞった SVG（`src/components/Portrait.tsx`）。
+- `whoami` を打つと AA が出て目が開くまでの動きは CSS だけで、1.2 秒で終わる。文字は最初から読める。
+- スクロールすると目だけがトップバーへ移り、マウスやタップした場所を見続ける（`src/client/eyes.ts`）。
+- OS の「視差効果を減らす」が有効なら、どれも動かない。
+
+## 守っている基準
+
+| 項目 | 基準 |
+|---|---|
+| 文字のコントラスト | 7:1 以上（WCAG AAA） |
+| リンクとボタンの大きさ | 44px 以上（WCAG AAA） |
+| 自動で動くもの | 5 秒以内に止まる（WCAG 2.2.2） |
+| 横スクロール | 幅 320px まで出ない（WCAG 1.4.10） |
+
+## フォント
+
+`src/fonts/jetbrains-mono-ascii.woff2` は JetBrains Mono の Regular から英数字と記号だけを抜いたもの。
+作り直すときは fonttools を使う。
+
+```sh
+pyftsubset JetBrainsMono-Regular.ttf --unicodes=U+20-7E,U+A9 --layout-features= \
+  --no-hinting --desubroutinize --flavor=woff2 \
+  --output-file=src/fonts/jetbrains-mono-ascii.woff2
+```
+
+## デプロイ
+
+Cloudflare Workers の静的アセットとして配信する。設定は `wrangler.jsonc`。
+
+```sh
+pnpm build
+npx wrangler deploy
+```
+
+GitHub とつなぐ場合（Workers Builds）は、Build command を `pnpm build`、Deploy command を `npx wrangler deploy` にする。
+`sa2taka.com` は、Worker の Domains 画面から割り当てる。
