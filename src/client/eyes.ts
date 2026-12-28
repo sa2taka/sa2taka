@@ -6,13 +6,13 @@ const SLIDE_DISTANCE = 220
 const CLEARANCE = 24
 
 /** How far a pupil can travel before it touches the outline, in icon px. */
-const REACH = { x: 3.4, y: 2.6 }
+const REACH = { x: 3.6, y: 4 }
 /** Distance from the eye, in icon px, at which the pupil is fully turned. */
 const FULL_TURN = 16
 /** Time constant of the easing: smaller follows more tightly. */
 const EASE_MS = 90
 /** A finger leaves no cursor behind, so look ahead again after a while. */
-const TOUCH_HOLD_MS = 1500
+const TOUCH_HOLD_MS = 2500
 /** Shortest time between two blinks. */
 const BLINK_EVERY_MS = 5000
 
@@ -45,7 +45,7 @@ export function wakeEyes() {
   addEventListener('scroll', onScroll, { passive: true })
   // A reload may open the page further down without a scroll event.
   addEventListener('pageshow', onScroll)
-  if (!reducedMotion) followPointer()
+  followPointer()
 }
 
 /**
@@ -94,7 +94,7 @@ function dock(
     const distance = start.y - end.y
     const rise = docks ? clamp(scrollY / distance) : 0
     const slide = slideDistance ? clamp((scrollY - distance) / slideDistance) : rise
-    // Without motion they are either in the portrait or in the slot.
+    // With less motion they are either in the portrait or in the slot.
     const left = reducedMotion ? Math.floor(rise) : rise
     const docked = reducedMotion ? left : slide
 
@@ -103,6 +103,8 @@ function dock(
     const x = mix(above, end.x, docked * docked * (3 - 2 * docked))
     const transform = `translateX(${x.toFixed(1)}px) scale(${(width / start.width).toFixed(4)})`
     if (transform === last) return
+    // Without the way there, they open their eyes where they turn up.
+    if (reducedMotion && last) openEyes()
     last = transform
     svg.style.transform = transform
     // The face stays behind and fades; `>_` and the site name make room.
@@ -132,6 +134,13 @@ function dock(
     svg.style.width = `${start.width}px`
     last = ''
     place()
+  }
+
+  const openEyes = () => {
+    svg.animate({ opacity: [0, 1] }, 200)
+    for (const pupil of svg.querySelectorAll('circle')) {
+      pupil.animate({ transform: ['scaleY(.07)', 'scaleY(.07)', 'none'] }, 500)
+    }
   }
 
   measure()
