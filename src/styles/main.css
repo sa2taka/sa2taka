@@ -356,28 +356,29 @@ h2 {
 
 /*
  * `whoami` is typed and the face is printed as its answer, a line at a time; then
- * the eyes open. It takes 1.2s and never holds back any text.
+ * the eyes open. It takes 1.2s and never holds back any text. Nothing travels or
+ * zooms, so it also plays for those who ask for less motion.
  */
+.prompt-command {
+  animation: type 0.3s 0.1s steps(6) backwards;
+}
+
+.prompt-cursor {
+  animation: advance 0.3s 0.1s steps(6) backwards;
+}
+
+.portrait {
+  animation: print 0.35s 0.45s steps(15) backwards;
+}
+
+/* Only in the portrait: moving the eyes out of it would start this over. */
+.portrait circle {
+  animation: open 0.4s 0.8s backwards;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
-  }
-
-  .prompt-command {
-    animation: type 0.3s 0.1s steps(6) backwards;
-  }
-
-  .prompt-cursor {
-    animation: advance 0.3s 0.1s steps(6) backwards;
-  }
-
-  .portrait {
-    animation: print 0.35s 0.45s steps(15) backwards;
-  }
-
-  /* Only in the portrait: moving the eyes out of it would start this over. */
-  .portrait circle {
-    animation: open 0.4s 0.8s backwards;
   }
 }
 
